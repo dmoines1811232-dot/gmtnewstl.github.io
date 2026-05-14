@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GMT News — Good Morning Timor-Leste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C8201A;
+  --yellow:#E8B800;
+  --black:#0D0D0D;
+  --ink:#1A1A1A;
+  --mid:#444;
+  --muted:#767676;
+  --rule:#DCDCDC;
+  --bg:#F7F5F0;
+  --white:#FFFFFF;
+  --serif:'Libre Baskerville',Georgia,serif;
+  --sans:'Source Sans 3',sans-serif;
+  --col:680px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+
+/* ─── TOP BAR ─── */
+.topbar{background:var(--black);color:#ccc;font-family:var(--sans);font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:34px;gap:1rem}
+.topbar-left{display:flex;align-items:center;gap:1.5rem}
+.topbar-date{color:#999}
+.topbar-lang{display:flex;gap:0.6rem}
+.topbar-lang button{background:none;border:none;color:#999;cursor:pointer;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0 4px;transition:color .2s}
+.topbar-lang button.active,.topbar-lang button:hover{color:var(--yellow)}
+.topbar-right{display:flex;align-items:center;gap:1.2rem}
+.topbar-right a{color:#999;transition:color .2s}
+.topbar-right a:hover{color:var(--white)}
+.topbar-live{display:flex;align-items:center;gap:5px;color:var(--red)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+/* ─── HEADER ─── */
+header{background:var(--white);border-bottom:3px solid var(--black)}
+.header-inner{max-width:1240px;margin:0 auto;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo-block{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.logo-acronym{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1;letter-spacing:-0.02em;color:var(--black)}
+.logo-acronym span.r{color:var(--red)}
+.logo-acronym span.y{color:var(--yellow)}
+.logo-full{font-family:var(--sans);font-size:0.7rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+.logo-tagline{font-family:var(--serif);font-style:italic;font-size:0.82rem;color:var(--muted)}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.header-clock{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--black);letter-spacing:0.04em}
+.header-dili{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.search-bar{display:flex;border:1.5px solid var(--rule);border-radius:3px;overflow:hidden}
+.search-bar input{border:none;outline:none;padding:6px 10px;font-size:0.82rem;font-family:var(--sans);background:var(--bg);width:200px;color:var(--ink)}
+.search-bar button{background:var(--black);border:none;color:white;padding:0 12px;cursor:pointer;font-size:0.85rem;transition:background .2s}
+.search-bar button:hover{background:var(--red)}
+
+/* ─── NAV ─── */
+nav{background:var(--black)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:0}
+.nav-inner a{display:inline-block;color:#ccc;font-family:var(--sans);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:12px 16px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.nav-inner a:hover,.nav-inner a.active{color:var(--white);border-bottom-color:var(--red)}
+.nav-inner a.active{color:var(--yellow)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn-subscribe{background:var(--red);color:white;border:none;padding:7px 16px;font-family:var(--sans);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s}
+.btn-subscribe:hover{background:#a81814}
+
+/* ─── TICKER ─── */
+.ticker{background:var(--red);color:white;display:flex;align-items:center;overflow:hidden;height:36px}
+.ticker-label{background:var(--black);color:var(--yellow);font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0 16px;height:100%;display:flex;align-items:center;white-space:nowrap;flex-shrink:0}
+.ticker-track{flex:1;overflow:hidden;position:relative}
+.ticker-inner{display:flex;white-space:nowrap;animation:ticker 38s linear infinite}
+.ticker-inner span{display:inline-block;font-size:0.82rem;font-weight:600;padding:0 2.5rem}
+.ticker-inner span::before{content:'●';margin-right:0.6rem;opacity:0.7}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── LAYOUT ─── */
+.container{max-width:1240px;margin:0 auto;padding:0 2rem}
+.page-body{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;padding:2.5rem 0 3rem}
+
+/* ─── SECTION LABELS ─── */
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;border-bottom:2.5px solid var(--black);padding-bottom:8px}
+.section-head h2{font-family:var(--sans);font-size:0.78rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--black)}
+.section-head .cat-badge{background:var(--red);color:white;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:3px 9px;border-radius:2px}
+
+/* ─── HERO ─── */
+.hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0;border:1.5px solid var(--rule);background:var(--white);margin-bottom:2.5rem;overflow:hidden}
+.hero-main{grid-column:1;grid-row:1/3;border-right:1.5px solid var(--rule);position:relative;overflow:hidden}
+.hero-main:hover .hero-img{transform:scale(1.03)}
+.hero-img{height:320px;background:#B8C5CC;transition:transform .5s ease;background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=70');background-size:cover;background-position:center}
+.hero-main-body{padding:1.4rem 1.5rem 1.5rem}
+.hero-cat{font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);margin-bottom:0.5rem}
+.hero-main h1{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1.22;color:var(--black);margin-bottom:0.6rem}
+.hero-main h1 a:hover{color:var(--red)}
+.hero-main p{font-size:0.95rem;color:var(--mid);line-height:1.6;margin-bottom:0.8rem}
+.hero-byline{font-size:0.75rem;color:var(--muted);font-weight:600}
+.hero-byline strong{color:var(--ink);font-weight:700}
+
+.hero-side{grid-column:2;display:flex;flex-direction:column}
+.hero-side-item{display:flex;gap:0;border-bottom:1.5px solid var(--rule);flex:1;overflow:hidden}
+.hero-side-item:last-child{border-bottom:none}
+.hero-side-img{width:120px;flex-shrink:0;background:#C5C0B8;background-size:cover;background-position:center}
+.hero-side-img.img1{background-image:url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=300&q=70')}
+.hero-side-img.img2{background-image:url('https://images.unsplash.com/photo-1464817739973-0128fe77aaa1?w=300&q=70')}
+.hero-side-img.img3{background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=300&q=70')}
+.hero-side-body{padding:1rem 1.1rem;flex:1}
+.hero-side-body .cat{font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.hero-side-body h3{font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.28;color:var(--black)}
+.hero-side-body h3 a:hover{color:var(--red)}
+.hero-side-body .meta{font-size:0.7rem;color:var(--muted);margin-top:5px}
+
+/* ─── ARTICLE GRID ─── */
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-bottom:2.5rem}
+.article-card{background:var(--white);border:1.5px solid var(--rule);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s}
+.article-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.card-img{height:170px;background:#C5C0B8;background-size:cover;background-position:center;transition:transform .4s ease;overflow:hidden}
+.article-card:hover .card-img{transform:scale(1.04)}
+.card-img.ci1{background-image:url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&q=70')}
+.card-img.ci2{background-image:url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&q=70')}
+.card-img.ci3{background-image:url('https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400&q=70')}
+.card-img.ci4{background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=70')}
+.card-img.ci5{background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=70')}
+.card-img.ci6{background-image:url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=400&q=70')}
+.card-body{padding:1rem 1.1rem 1.2rem;flex:1;display:flex;flex-direction:column}
+.card-cat{font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.card-body h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;line-height:1.3;color:var(--black);flex:1}
+.card-body h3 a:hover{color:var(--red)}
+.card-body p{font-size:0.85rem;color:var(--mid);margin-top:6px;line-height:1.5}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:0.7rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+.card-author{font-weight:700;color:var(--ink)}
+
+/* ─── OPINION ─── */
+.opinion-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem}
+.opinion-card{background:var(--white);border:1.5px solid var(--rule);padding:1.2rem;display:flex;flex-direction:column;gap:10px;transition:box-shadow .25s}
+.opinion-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.op-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#C0BDB8;background-size:cover;background-position:center;flex-shrink:0}
+.op-avatar.av1{background-image:url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=70')}
+.op-avatar.av2{background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=70')}
+.op-avatar.av3{background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=70')}
+.op-author{font-size:0.75rem;font-weight:700;color:var(--black)}
+.op-role{font-size:0.68rem;color:var(--muted)}
+.op-quote{font-family:var(--serif);font-style:italic;font-size:0.95rem;color:var(--ink);line-height:1.55;border-left:3px solid var(--yellow);padding-left:10px}
+.op-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--black)}
+.op-title a:hover{color:var(--red)}
+
+/* ─── LIST ARTICLES ─── */
+.list-articles{display:flex;flex-direction:column;gap:0}
+.list-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule);align-items:flex-start}
+.list-item:first-child{padding-top:0}
+.list-num{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--rule);line-height:1;flex-shrink:0;width:32px}
+.list-body{}
+.list-cat{font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.list-body h4{font-family:var(--serif);font-size:0.98rem;font-weight:700;line-height:1.3;color:var(--black)}
+.list-body h4 a:hover{color:var(--red)}
+.list-meta{font-size:0.7rem;color:var(--muted);margin-top:3px}
+
+/* ─── SIDEBAR ─── */
+.sidebar{display:flex;flex-direction:column;gap:2rem}
+.sidebar-widget{background:var(--white);border:1.5px solid var(--rule);overflow:hidden}
+.widget-head{background:var(--black);color:var(--white);padding:9px 14px;font-family:var(--sans);font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase}
+.widget-head.yellow{background:var(--yellow);color:var(--black)}
+.widget-head.red{background:var(--red)}
+.widget-body{padding:1rem}
+
+/* Weather widget */
+.weather-main{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.weather-icon{font-size:2.8rem;line-height:1}
+.weather-temp{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--black);line-height:1}
+.weather-city{font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+.weather-desc{font-size:0.85rem;color:var(--mid)}
+.weather-row{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}
+.weather-stat{text-align:center}
+.weather-stat span{display:block;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+.weather-stat strong{font-size:0.9rem;color:var(--black)}
+
+/* Most read */
+.most-read-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);align-items:flex-start}
+.most-read-item:last-child{border-bottom:none}
+.mr-num{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--rule);line-height:1;flex-shrink:0;width:22px}
+.mr-title{font-family:var(--serif);font-size:0.88rem;font-weight:700;line-height:1.3;color:var(--black)}
+.mr-title a:hover{color:var(--red)}
+
+/* Newsletter */
+.newsletter-text{font-size:0.88rem;color:var(--mid);line-height:1.55;margin-bottom:1rem}
+.newsletter-input{width:100%;border:1.5px solid var(--rule);padding:8px 10px;font-family:var(--sans);font-size:0.85rem;outline:none;margin-bottom:8px;background:var(--bg)}
+.newsletter-input:focus{border-color:var(--black)}
+.newsletter-btn{width:100%;background:var(--red);color:white;border:none;padding:9px;font-family:var(--sans);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.newsletter-btn:hover{background:#a81814}
+
+/* Social */
+.social-links{display:flex;flex-direction:column;gap:8px}
+.social-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--rule);font-size:0.82rem;font-weight:700;letter-spacing:0.05em;transition:background .2s,color .2s;cursor:pointer}
+.social-link:hover{background:var(--black);color:white;border-color:var(--black)}
+.social-icon{font-size:1rem;width:20px;text-align:center}
+
+/* ─── VIDEO SECTION ─── */
+.video-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}
+.video-card{position:relative;background:var(--black);overflow:hidden;cursor:pointer;border-radius:1px}
+.video-card:hover .vc-thumb{transform:scale(1.05)}
+.vc-thumb{height:160px;background:#333;background-size:cover;background-position:center;transition:transform .4s ease}
+.vc-thumb.v1{background-image:url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=70')}
+.vc-thumb.v2{background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=70')}
+.vc-thumb.v3{background-image:url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&q=70')}
+.vc-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:44px;height:44px;background:rgba(200,32,26,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vc-play::after{content:'';border-left:16px solid white;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vc-info{padding:10px 12px;background:var(--black)}
+.vc-cat{font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--yellow)}
+.vc-title{font-family:var(--serif);font-size:0.9rem;font-weight:700;color:white;line-height:1.3;margin-top:3px}
+.vc-dur{font-size:0.7rem;color:#888;margin-top:4px}
+
+/* ─── FOOTER ─── */
+footer{background:var(--black);color:#bbb;margin-top:1rem}
+.footer-top{max-width:1240px;margin:0 auto;padding:2.5rem 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;border-bottom:1px solid #2a2a2a}
+.footer-brand .logo-acronym{color:white;font-size:2rem}
+.footer-brand .logo-acronym span.r{color:var(--red)}
+.footer-brand .logo-acronym span.y{color:var(--yellow)}
+.footer-brand p{font-size:0.85rem;color:#888;line-height:1.6;margin-top:8px;max-width:260px}
+.footer-col h4{font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+.footer-col a{display:block;font-size:0.83rem;color:#888;margin-bottom:6px;transition:color .2s}
+.footer-col a:hover{color:white}
+.footer-bottom{max-width:1240px;margin:0 auto;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;font-size:0.72rem;color:#555;gap:1rem;flex-wrap:wrap}
+.footer-lang-flags{display:flex;align-items:center;gap:8px}
+.flag-pill{background:#1a1a1a;border:1px solid #333;color:#888;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+
+/* ─── BREAKING BANNER ─── */
+.breaking-banner{background:var(--red);color:white;text-align:center;padding:9px 2rem;font-family:var(--sans);font-size:0.82rem;font-weight:700;letter-spacing:0.06em;display:none}
+.breaking-banner.show{display:block}
+.breaking-banner strong{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;background:white;color:var(--red);padding:2px 8px;border-radius:2px;margin-right:10px}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .page-body{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero-main{grid-row:auto;border-right:none;border-bottom:1.5px solid var(--rule)}
+  .hero-side{grid-column:1}
+  .article-grid,.opinion-strip,.video-strip{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .topbar{display:none}
+  .header-inner{flex-wrap:wrap;gap:0.8rem}
+  .search-bar{display:none}
+  .nav-inner{overflow-x:auto;gap:0}
+  .nav-inner a{padding:10px 10px;font-size:0.72rem}
+  .article-grid,.opinion-strip,.video-strip{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+
+/* ─── UTILITY ─── */
+.mt-0{margin-top:0}.mb-2{margin-bottom:2rem}
+.text-muted{color:var(--muted);font-size:0.78rem}
+.divider{border:none;border-top:1px solid var(--rule);margin:1.5rem 0}
+</style>
+</head>
+<body>
+
+<!-- BREAKING -->
+<div class="breaking-banner show">
+  <strong>Breaking</strong>
+  President of Timor-Leste addresses UN General Assembly on climate resilience — live updates below
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-live"><span class="live-dot"></span>LIVE</span>
+    <span class="topbar-date" id="topDate">Thursday, 14 May 2026</span>
+    <span class="topbar-lang">
+      <button class="active" onclick="setLang('en')">EN</button>
+      <button onclick="setLang('pt')">PT</button>
+      <button onclick="setLang('tl')">TT</button>
+    </span>
+  </div>
+  <div class="topbar-right">
+    <a href="#">Sign In</a>
+    <a href="#">Subscribe</a>
+    <a href="#">About GMT</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-acronym"><span class="r">G</span><span class="y">M</span>T</div>
+      <div class="logo-full">Good Morning Timor-Leste</div>
+      <div class="logo-tagline">Bom Dia Timor · Dadeer Furak Timor</div>
+    </div>
+    <div class="header-right">
+      <div class="header-clock" id="headerClock">09:00</div>
+      <div class="header-dili">Dili · UTC+9</div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search GMT News…" aria-label="Search"/>
+        <button aria-label="Search">&#128269;</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="active">Home</a>
+    <a href="#">Politics</a>
+    <a href="#">Economy</a>
+    <a href="#">Society</a>
+    <a href="#">Culture</a>
+    <a href="#">Sport</a>
+    <a href="#">Environment</a>
+    <a href="#">World</a>
+    <a href="#">Opinion</a>
+    <a href="#">Video</a>
+    <div class="nav-right">
+      <button class="btn-subscribe">Subscribe &#8594;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Breaking news ticker">
+  <div class="ticker-label">Breaking</div>
+  <div class="ticker-track">
+    <div class="ticker-inner" aria-hidden="true">
+      <span>Dili port expansion project secures $120M in international funding</span>
+      <span>Timor-Leste joins ASEAN infrastructure development framework</span>
+      <span>Record coffee harvest reported in Ermera district this season</span>
+      <span>Parliament votes on new education reform bill — result expected Friday</span>
+      <span>Oil production from Tasi Mane project reaches new milestone</span>
+      <span>National football team qualifies for Southeast Asian Games semifinal</span>
+      <span>Dili port expansion project secures $120M in international funding</span>
+      <span>Timor-Leste joins ASEAN infrastructure development framework</span>
+      <span>Record coffee harvest reported in Ermera district this season</span>
+      <span>Parliament votes on new education reform bill — result expected Friday</span>
+      <span>Oil production from Tasi Mane project reaches new milestone</span>
+      <span>National football team qualifies for Southeast Asian Games semifinal</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="page-body">
+
+    <!-- LEFT MAIN COLUMN -->
+    <main>
+
+      <!-- HERO -->
+      <div class="section-head">
+        <h2>Top Stories</h2>
+        <span class="cat-badge">Today</span>
+      </div>
+
+      <div class="hero">
+        <!-- Main story -->
+        <div class="hero-main">
+          <div class="hero-img"></div>
+          <div class="hero-main-body">
+            <div class="hero-cat">Politics · National</div>
+            <h1><a href="#">Timor-Leste Secures Historic Trade Deal with ASEAN Partners, Boosting Economic Outlook</a></h1>
+            <p>Senior ministers returned from Jakarta with a landmark agreement that promises to open new export corridors for Timorese coffee, handicrafts and petroleum products, strengthening the nation's post-oil economic diversification strategy.</p>
+            <div class="hero-byline">By <strong>Maria da Costa</strong> · May 14, 2026 · 6 min read</div>
+          </div>
+        </div>
+
+        <!-- Side stories -->
+        <div class="hero-side">
+          <div class="hero-side-item">
+            <div class="hero-side-img img1"></div>
+            <div class="hero-side-body">
+              <div class="cat">Environment</div>
+              <h3><a href="#">Climate Change Threatens Coastal Villages in Atauro Island</a></h3>
+              <div class="meta">May 14, 2026 · 4 min read</div>
+            </div>
+          </div>
+          <div class="hero-side-item">
+            <div class="hero-side-img img2"></div>
+            <div class="hero-side-body">
+              <div class="cat">Economy</div>
+              <h3><a href="#">New Microfinance Initiative Targets Rural Women Entrepreneurs</a></h3>
+              <div class="meta">May 14, 2026 · 3 min read</div>
+            </div>
+          </div>
+          <div class="hero-side-item">
+            <div class="hero-side-img img3"></div>
+            <div class="hero-side-body">
+              <div class="cat">Culture</div>
+              <h3><a href="#">Tais Weaving Festival Draws Record Visitors to Dili This Weekend</a></h3>
+              <div class="meta">May 14, 2026 · 2 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LATEST NEWS GRID -->
+      <div class="section-head">
+        <h2>Latest News</h2>
+      </div>
+      <div class="article-grid mb-2">
+        <div class="article-card">
+          <div class="card-img ci1"></div>
+          <div class="card-body">
+            <div class="card-cat">Economy</div>
+            <h3><a href="#">Petroleum Fund Reaches $19 Billion as Government Plans Infrastructure Spending</a></h3>
+            <p>Finance ministry confirms disbursement plan for roads, schools and hospitals across all municipalities.</p>
+            <div class="card-meta"><span class="card-author">João Guterres</span><span>May 14 · 5 min</span></div>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-img ci2"></div>
+          <div class="card-body">
+            <div class="card-cat">Society</div>
+            <h3><a href="#">New University Campus in Baucau to Serve Students from Eastern Districts</a></h3>
+            <p>Construction is set to begin in September, funded by a joint grant from Portugal and the EU.</p>
+            <div class="card-meta"><span class="card-author">Ana Sousa</span><span>May 14 · 4 min</span></div>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-img ci3"></div>
+          <div class="card-body">
+            <div class="card-cat">World</div>
+            <h3><a href="#">UN Special Envoy Visits Dili to Discuss Regional Peacekeeping Role</a></h3>
+            <p>Timor-Leste is being considered for a leading voice in the Pacific Islands Forum security dialogue.</p>
+            <div class="card-meta"><span class="card-author">GMT Desk</span><span>May 13 · 3 min</span></div>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-img ci4"></div>
+          <div class="card-body">
+            <div class="card-cat">Education</div>
+            <h3><a href="#">Ministry Launches Tetum Digital Literacy Program in 200 Schools</a></h3>
+            <p>Tablets pre-loaded with Tetum-language content will be distributed before the new school year.</p>
+            <div class="card-meta"><span class="card-author">Rosa Belo</span><span>May 13 · 4 min</span></div>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-img ci5"></div>
+          <div class="card-body">
+            <div class="card-cat">Sport</div>
+            <h3><a href="#">Timor-Leste Football Federation Signs Development Deal with AFC</a></h3>
+            <p>The agreement includes a new training centre in Comoro and youth academies across five districts.</p>
+            <div class="card-meta"><span class="card-author">Luis Moniz</span><span>May 13 · 3 min</span></div>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-img ci6"></div>
+          <div class="card-body">
+            <div class="card-cat">Health</div>
+            <h3><a href="#">National Hospital in Dili Completes First Open-Heart Surgery Milestone</a></h3>
+            <p>Trained by Cuban doctors, Timorese surgeons performed the procedure without international assistance.</p>
+            <div class="card-meta"><span class="card-author">Carla Freitas</span><span>May 13 · 6 min</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPINION -->
+      <div class="section-head">
+        <h2>Opinion &amp; Analysis</h2>
+        <span class="cat-badge" style="background:var(--yellow);color:var(--black)">Voices</span>
+      </div>
+      <div class="opinion-strip mb-2">
+        <div class="opinion-card">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="op-avatar av1"></div>
+            <div><div class="op-author">Prof. Carlos Ximenes</div><div class="op-role">Economist, UNTL</div></div>
+          </div>
+          <div class="op-title"><a href="#">Oil Beyond 2030: Why We Must Diversify Now</a></div>
+          <div class="op-quote">"The window for economic transformation is narrowing. Every year of delay costs Timor-Leste a decade of prosperity."</div>
+        </div>
+        <div class="opinion-card">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="op-avatar av2"></div>
+            <div><div class="op-author">Dr. Filomena Sarmento</div><div class="op-role">Human Rights Advocate</div></div>
+          </div>
+          <div class="op-title"><a href="#">The Promise of 2002 Must Reach Every Village</a></div>
+          <div class="op-quote">"Independence means little if mothers still walk four hours to reach the nearest health post."</div>
+        </div>
+        <div class="opinion-card">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="op-avatar av3"></div>
+            <div><div class="op-author">Armindo Pereira</div><div class="op-role">Political Analyst</div></div>
+          </div>
+          <div class="op-title"><a href="#">ASEAN Membership: Opportunity or Burden for Timor?</a></div>
+          <div class="op-quote">"Regional integration is not a guarantee of prosperity — it is a stage on which Timor must choose its role wisely."</div>
+        </div>
+      </div>
+
+      <!-- VIDEO -->
+      <div class="section-head">
+        <h2>GMT Video</h2>
+        <span class="cat-badge" style="background:#222">&#9654; Watch</span>
+      </div>
+      <div class="video-strip mb-2">
+        <div class="video-card">
+          <div class="vc-thumb v1"></div>
+          <div class="vc-play" aria-hidden="true"></div>
+          <div class="vc-info">
+            <div class="vc-cat">Politics</div>
+            <div class="vc-title">Inside the Dili Parliament: New Budget Debate</div>
+            <div class="vc-dur">&#9679; 12:34</div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="vc-thumb v2"></div>
+          <div class="vc-play" aria-hidden="true"></div>
+          <div class="vc-info">
+            <div class="vc-cat">Environment</div>
+            <div class="vc-title">Documenting Timor's Coral Reefs Under Threat</div>
+            <div class="vc-dur">&#9679; 8:17</div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="vc-thumb v3"></div>
+          <div class="vc-play" aria-hidden="true"></div>
+          <div class="vc-info">
+            <div class="vc-cat">Culture</div>
+            <div class="vc-title">The Art of Tais: Keepers of Timorese Identity</div>
+            <div class="vc-dur">&#9679; 6:45</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MORE NEWS LIST -->
+      <div class="section-head">
+        <h2>More Stories</h2>
+      </div>
+      <div class="list-articles">
+        <div class="list-item"><div class="list-num">01</div><div class="list-body"><div class="list-cat">Politics</div><h4><a href="#">Cabinet Reshuffle Expected as PM Seeks Broader Coalition Support</a></h4><div class="list-meta">May 14, 2026 · 3 min read</div></div></div>
+        <div class="list-item"><div class="list-num">02</div><div class="list-body"><div class="list-cat">Environment</div><h4><a href="#">Deforestation in Ainaro Triggers Community-Led Reforestation Drive</a></h4><div class="list-meta">May 14, 2026 · 4 min read</div></div></div>
+        <div class="list-item"><div class="list-num">03</div><div class="list-body"><div class="list-cat">Economy</div><h4><a href="#">Dili Tourism Numbers Up 32% in First Quarter of 2026</a></h4><div class="list-meta">May 13, 2026 · 2 min read</div></div></div>
+        <div class="list-item"><div class="list-num">04</div><div class="list-body"><div class="list-cat">Society</div><h4><a href="#">New Domestic Violence Law Passes With Unanimous Parliamentary Support</a></h4><div class="list-meta">May 13, 2026 · 5 min read</div></div></div>
+        <div class="list-item"><div class="list-num">05</div><div class="list-body"><div class="list-cat">World</div><h4><a href="#">Australian Aid Package Targets Water Sanitation in Rural Timor</a></h4><div class="list-meta">May 13, 2026 · 3 min read</div></div></div>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Weather -->
+      <div class="sidebar-widget">
+        <div class="widget-head">Dili Weather</div>
+        <div class="widget-body">
+          <div class="weather-main">
+            <div class="weather-icon">&#9728;</div>
+            <div>
+              <div class="weather-temp" id="wTemp">31°C</div>
+              <div class="weather-city">Dili, Timor-Leste</div>
+            </div>
+          </div>
+          <div class="weather-desc">Sunny with light coastal breeze</div>
+          <div class="weather-row">
+            <div class="weather-stat"><span>Humidity</span><strong>78%</strong></div>
+            <div class="weather-stat"><span>Wind</span><strong>14 km/h</strong></div>
+            <div class="weather-stat"><span>UV</span><strong>High</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Read -->
+      <div class="sidebar-widget">
+        <div class="widget-head red">Most Read Today</div>
+        <div class="widget-body">
+          <div class="most-read-item"><div class="mr-num">1</div><div><div class="mr-title"><a href="#">Dili Port Expansion to Create 2,000 Jobs by 2027</a></div><div class="text-muted" style="margin-top:3px">Economy · 12,400 reads</div></div></div>
+          <div class="most-read-item"><div class="mr-num">2</div><div><div class="mr-title"><a href="#">President Addresses Nation on Independence Anniversary</a></div><div class="text-muted" style="margin-top:3px">Politics · 9,800 reads</div></div></div>
+          <div class="most-read-item"><div class="mr-num">3</div><div><div class="mr-title"><a href="#">Ermera Coffee Wins Gold at World Specialty Coffee Expo</a></div><div class="text-muted" style="margin-top:3px">Economy · 7,200 reads</div></div></div>
+          <div class="most-read-item"><div class="mr-num">4</div><div><div class="mr-title"><a href="#">Timor Football Star Signs with Indonesian Super League</a></div><div class="text-muted" style="margin-top:3px">Sport · 6,900 reads</div></div></div>
+          <div class="most-read-item"><div class="mr-num">5</div><div><div class="mr-title"><a href="#">New Hospital Opens in Suai, Serving 80,000 Residents</a></div><div class="text-muted" style="margin-top:3px">Health · 5,100 reads</div></div></div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-widget">
+        <div class="widget-head yellow">GMT Morning Briefing</div>
+        <div class="widget-body">
+          <p class="newsletter-text">Get the top stories from Timor-Leste delivered to your inbox every morning at 6am Dili time. In English, Tetum and Portuguese.</p>
+          <input class="newsletter-input" type="email" placeholder="Your email address"/>
+          <button class="newsletter-btn">Subscribe Free &#8594;</button>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="sidebar-widget">
+        <div class="widget-head">Follow GMT News</div>
+        <div class="widget-body">
+          <div class="social-links">
+            <div class="social-link"><span class="social-icon">𝕏</span> Twitter / X · @GMTNewsTimor</div>
+            <div class="social-link"><span class="social-icon">f</span> Facebook · GMT News TL</div>
+            <div class="social-link"><span class="social-icon">▶</span> YouTube · GMT News</div>
+            <div class="social-link"><span class="social-icon">📷</span> Instagram · @gmtnewstl</div>
+            <div class="social-link"><span class="social-icon">💬</span> WhatsApp Channel</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-acronym"><span class="r">G</span><span class="y">M</span>T</div>
+      <p>Good Morning Timor-Leste is the nation's leading independent news agency, reporting in Tetum, English and Portuguese since 2020. Covering Timor-Leste and the world with accuracy, independence and pride.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sections</h4>
+      <a href="#">Politics</a>
+      <a href="#">Economy</a>
+      <a href="#">Society</a>
+      <a href="#">Environment</a>
+      <a href="#">Culture</a>
+      <a href="#">Sport</a>
+      <a href="#">World</a>
+    </div>
+    <div class="footer-col">
+      <h4>GMT Network</h4>
+      <a href="#">GMT Radio</a>
+      <a href="#">GMT TV</a>
+      <a href="#">GMT Podcast</a>
+      <a href="#">GMT App</a>
+      <a href="#">GMT Archive</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About GMT</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Advertise</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2026 GMT News — Good Morning Timor-Leste. All rights reserved.</div>
+    <div class="footer-lang-flags">
+      <span class="flag-pill">🇹🇱 Tetum</span>
+      <span class="flag-pill">🇵🇹 Português</span>
+      <span class="flag-pill">🇬🇧 English</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function pad(n){return String(n).padStart(2,'0')}
+function getDili(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dili'}))}
+
+function updateClock(){
+  const d=getDili();
+  const h=d.getHours(),m=d.getMinutes();
+  document.getElementById('headerClock').textContent=pad(h)+':'+pad(m);
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.getElementById('topDate').textContent=days[d.getDay()]+', '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+}
+updateClock();
+setInterval(updateClock,30000);
+
+const labels={
+  en:{politics:'Politics',economy:'Economy',breaking:'Breaking',morningbriefing:'GMT Morning Briefing'},
+  pt:{politics:'Política',economy:'Economia',breaking:'Urgente',morningbriefing:'Boletim Matinal GMT'},
+  tl:{politics:'Polítika',economy:'Ekonomia',breaking:'Notísia Urgente',morningbriefing:'Informasaun Dader GMT'}
+};
+function setLang(lang){
+  document.querySelectorAll('.topbar-lang button').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.topbar-lang button[onclick="setLang('${lang}')"]`).classList.add('active');
+}
+</script>
+</body>
+</html>
